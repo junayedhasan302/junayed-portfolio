@@ -6,6 +6,7 @@ import {
   FaTools,
 } from "react-icons/fa";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { TechIcon } from "@/components/ui/TechIcon";
 
 const skillGroups = [
   {
@@ -47,11 +48,11 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative bg-[var(--background)] px-6 py-16 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
+      className="relative bg-[var(--background)] px-5 py-14 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
     >
       <div className="mx-auto max-w-7xl">
         <ScrollReveal direction="down">
-          <div className="mb-14 text-center">
+          <div className="mb-12 text-center md:mb-14">
             <p className="text-xs font-bold tracking-[0.25em] text-[var(--accent)] sm:text-sm">
               VERIFIED STACK
             </p>
@@ -60,7 +61,7 @@ export default function Skills() {
               Technical <span className="text-[var(--accent)]">Skills</span>
             </h2>
 
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Languages, frameworks, databases, and developer tools used across
               personal, production, and academic software projects.
             </p>
@@ -69,7 +70,7 @@ export default function Skills() {
           </div>
         </ScrollReveal>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, index) => {
             const Icon = group.icon;
 
@@ -79,7 +80,7 @@ export default function Skills() {
                 direction="up"
                 delay={index * 70}
               >
-                <article className="card-hover-glow flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300">
+                <article className="card-hover-glow flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-all duration-300 sm:p-6">
                   <div className="flex items-center gap-3 border-b border-[var(--border)] pb-4">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] text-[var(--accent)]">
                       <Icon size={17} />
@@ -89,13 +90,14 @@ export default function Skills() {
                     </h3>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2.5 sm:mt-5">
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-[var(--border)] bg-[var(--subtle-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--text-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--foreground)]"
+                        className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] px-3 py-2 text-xs font-semibold text-[var(--text-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
                       >
-                        {skill}
+                        <TechIcon name={skill} size={15} />
+                        <span>{skill}</span>
                       </span>
                     ))}
                   </div>

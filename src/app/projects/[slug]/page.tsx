@@ -11,6 +11,7 @@ import {
   FaServer,
 } from "react-icons/fa";
 import { projects } from "@/data/projects";
+import { TechIcon } from "@/components/ui/TechIcon";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -143,9 +144,10 @@ function ProjectDetailsContent({ slug }: { slug: string }) {
             {project.technologies.map((technology) => (
               <span
                 key={technology}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text-soft)] shadow-sm"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text-soft)] shadow-sm"
               >
-                {technology}
+                <TechIcon name={technology} size={16} />
+                <span>{technology}</span>
               </span>
             ))}
           </div>

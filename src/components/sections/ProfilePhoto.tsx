@@ -31,7 +31,7 @@ export default function ProfilePhoto() {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="View profile photo"
-        className="group relative flex aspect-square w-full max-w-[320px] items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:max-w-[360px]"
+        className="group relative flex aspect-square w-full max-w-[230px] items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:max-w-[300px] lg:max-w-[350px]"
       >
         {/* Soft glow */}
         <span

@@ -9,17 +9,18 @@ import {
 } from "react-icons/fa";
 import { projects } from "@/data/projects";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { TechIcon } from "@/components/ui/TechIcon";
 
 export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative bg-[var(--background)] px-6 py-16 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
+      className="relative bg-[var(--background)] px-5 py-14 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
         <ScrollReveal direction="down">
-          <div className="mb-14 text-center">
+          <div className="mb-12 text-center md:mb-14">
             <p className="text-xs font-bold tracking-[0.25em] text-[var(--accent)] sm:text-sm">
               PORTFOLIO SHOWCASE
             </p>
@@ -28,7 +29,7 @@ export default function Projects() {
               Featured <span className="text-[var(--accent)]">Projects</span>
             </h2>
 
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Selected full-stack, frontend, and academic software projects
               demonstrating practical problem-solving and clean architecture.
             </p>
@@ -38,12 +39,12 @@ export default function Projects() {
         </ScrollReveal>
 
         {/* Project cards grid */}
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
           {projects.map((project, index) => (
             <ScrollReveal
               key={project.slug}
               direction="up"
-              delay={index * 90}
+              delay={index * 80}
             >
               <article className="card-hover-glow group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300">
                 {/* Project preview */}
@@ -71,9 +72,6 @@ export default function Projects() {
                       <span className="mt-3 text-sm font-bold text-[var(--foreground)]">
                         {project.title}
                       </span>
-                      <span className="mt-1 text-xs text-[var(--text-secondary)]">
-                        Desktop &amp; LAN Election Management System
-                      </span>
                     </div>
                   )}
 
@@ -89,7 +87,7 @@ export default function Projects() {
                   )}
                 </Link>
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-tertiary)]">
                       <FaCodeBranch size={11} className="text-[var(--accent)]" />
@@ -97,13 +95,13 @@ export default function Projects() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-xl font-bold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)]">
+                  <h3 className="mt-2.5 text-lg font-bold tracking-tight text-[var(--foreground)] transition-colors group-hover:text-[var(--accent)] sm:mt-3 sm:text-xl">
                     <Link href={`/projects/${project.slug}`}>
                       {project.title}
                     </Link>
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {project.description}
                   </p>
 
@@ -117,21 +115,22 @@ export default function Projects() {
                     ))}
                   </ul>
 
-                  {/* Technology badges */}
+                  {/* Technology badges with icons */}
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-[var(--border)] bg-[var(--subtle-bg)] px-2.5 py-1 text-xs font-medium text-[var(--text-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--subtle-bg)] px-2.5 py-1 text-xs font-medium text-[var(--text-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--foreground)]"
                       >
-                        {tech}
+                        <TechIcon name={tech} size={13} />
+                        <span>{tech}</span>
                       </span>
                     ))}
                   </div>
 
                   {/* Action links */}
-                  <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
-                    <div className="flex items-center gap-2.5">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4 sm:mt-6">
+                    <div className="flex flex-wrap items-center gap-2">
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
@@ -178,12 +177,12 @@ export default function Projects() {
 
         {/* GitHub profile CTA */}
         <ScrollReveal direction="up" delay={150}>
-          <div className="mt-14 text-center">
+          <div className="mt-12 text-center md:mt-14">
             <a
               href="https://github.com/junayedhasan302"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-7 py-3.5 text-sm font-semibold text-[var(--foreground)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-lg hover:shadow-red-500/10"
+              className="inline-flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3.5 text-sm font-semibold text-[var(--foreground)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-lg hover:shadow-red-500/10 sm:px-7"
             >
               <FaGithub size={18} />
               <span>View More Repositories on GitHub</span>

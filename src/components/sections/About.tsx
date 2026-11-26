@@ -1,13 +1,4 @@
-import {
-  FaGraduationCap,
-  FaGithub,
-  FaLinkedin,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaPhone,
-  FaExternalLinkAlt,
-  FaCamera,
-} from "react-icons/fa";
+import { FaGraduationCap } from "react-icons/fa";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const educationHistory = [
@@ -38,12 +29,12 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative bg-[var(--background)] px-6 py-16 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
+      className="relative bg-[var(--background)] px-5 py-14 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
         <ScrollReveal direction="down">
-          <div className="mb-14 text-center">
+          <div className="mb-12 text-center md:mb-14">
             <p className="text-xs font-bold tracking-[0.25em] text-[var(--accent)] sm:text-sm">
               BACKGROUND &amp; EDUCATION
             </p>
@@ -56,15 +47,15 @@ export default function About() {
           </div>
         </ScrollReveal>
 
-        <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Biography & Quick Details */}
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Biography & Key Highlights */}
           <div className="lg:col-span-6">
             <ScrollReveal direction="left" delay={100}>
-              <h3 className="text-2xl font-bold leading-snug sm:text-3xl">
+              <h3 className="text-xl font-bold leading-snug sm:text-2xl md:text-3xl">
                 Full-stack web development grounded in computer science fundamentals.
               </h3>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-6 sm:text-base">
                 <p>
                   I am Md. Junayed Hasan, a Junior Full-Stack Web Developer and
                   Computer Science &amp; Engineering undergraduate at Bangladesh
@@ -84,81 +75,33 @@ export default function About() {
                 </p>
               </div>
 
-              {/* Contact & Verified Links Card */}
-              <div className="card-hover-glow mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                <div className="grid gap-4 text-sm sm:grid-cols-2">
-                  <div className="flex items-start gap-3">
-                    <FaMapMarkerAlt size={14} className="mt-1 shrink-0 text-[var(--accent)]" />
-                    <div>
-                      <span className="block text-xs text-[var(--text-tertiary)]">Location</span>
-                      <span className="font-semibold text-[var(--text-soft)]">
-                        ECB, Dhaka, Bangladesh
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <FaPhone size={13} className="mt-1 shrink-0 text-[var(--accent)]" />
-                    <div>
-                      <span className="block text-xs text-[var(--text-tertiary)]">Phone</span>
-                      <a
-                        href="tel:+8801789042515"
-                        className="font-semibold text-[var(--text-soft)] hover:text-[var(--accent)]"
-                      >
-                        +8801789-042515
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 sm:col-span-2">
-                    <FaEnvelope size={13} className="mt-1 shrink-0 text-[var(--accent)]" />
-                    <div className="min-w-0">
-                      <span className="block text-xs text-[var(--text-tertiary)]">Email</span>
-                      <a
-                        href="mailto:junayedhasan302@gmail.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="truncate font-semibold text-[var(--text-soft)] hover:text-[var(--accent)]"
-                      >
-                        junayedhasan302@gmail.com
-                      </a>
-                    </div>
-                  </div>
+              {/* Grounded academic & project summary */}
+              <div className="mt-7 grid grid-cols-3 gap-3 sm:mt-8 sm:gap-4">
+                <div className="card-hover-glow rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-center sm:p-4">
+                  <span className="block text-lg font-extrabold text-[var(--accent)] sm:text-2xl">
+                    5th Sem
+                  </span>
+                  <span className="mt-1 block text-[11px] font-semibold text-[var(--text-secondary)] sm:text-xs">
+                    B.Sc. CSE (BUBT)
+                  </span>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-3 border-t border-[var(--border)] pt-4 text-xs font-semibold">
-                  <a
-                    href="https://github.com/junayedhasan302"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
-                  >
-                    <FaGithub size={14} />
-                    <span>GitHub</span>
-                    <FaExternalLinkAlt size={10} />
-                  </a>
+                <div className="card-hover-glow rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-center sm:p-4">
+                  <span className="block text-lg font-extrabold text-[var(--accent)] sm:text-2xl">
+                    3.61
+                  </span>
+                  <span className="mt-1 block text-[11px] font-semibold text-[var(--text-secondary)] sm:text-xs">
+                    Diploma CGPA
+                  </span>
+                </div>
 
-                  <a
-                    href="https://www.linkedin.com/in/junayet-hasan-jh/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
-                  >
-                    <FaLinkedin size={14} />
-                    <span>LinkedIn</span>
-                    <FaExternalLinkAlt size={10} />
-                  </a>
-
-                  <a
-                    href="https://jhp-sand.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
-                  >
-                    <FaCamera size={13} />
-                    <span>Photography Portfolio</span>
-                    <FaExternalLinkAlt size={10} />
-                  </a>
+                <div className="card-hover-glow rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-center sm:p-4">
+                  <span className="block text-lg font-extrabold text-[var(--accent)] sm:text-2xl">
+                    5
+                  </span>
+                  <span className="mt-1 block text-[11px] font-semibold text-[var(--text-secondary)] sm:text-xs">
+                    Verified Projects
+                  </span>
                 </div>
               </div>
             </ScrollReveal>
@@ -167,9 +110,9 @@ export default function About() {
           {/* Education Timeline */}
           <div className="lg:col-span-6">
             <ScrollReveal direction="right" delay={140}>
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8">
                 <div className="flex items-center gap-3 border-b border-[var(--border)] pb-5">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] text-[var(--accent)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] text-[var(--accent)]">
                     <FaGraduationCap size={20} />
                   </span>
                   <div>
@@ -200,17 +143,15 @@ export default function About() {
                         }`}
                       />
 
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-md bg-[var(--subtle-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
-                          {item.period}
-                        </span>
-                      </div>
+                      <span className="inline-block rounded-md bg-[var(--subtle-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
+                        {item.period}
+                      </span>
 
-                      <h4 className="mt-2 text-base font-bold text-[var(--foreground)]">
+                      <h4 className="mt-2 text-sm font-bold text-[var(--foreground)] sm:text-base">
                         {item.degree}
                       </h4>
 
-                      <p className="mt-1 text-sm font-medium text-[var(--text-soft)]">
+                      <p className="mt-1 text-xs font-medium text-[var(--text-soft)] sm:text-sm">
                         {item.institution}
                       </p>
 

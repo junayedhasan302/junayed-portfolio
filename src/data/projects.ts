@@ -57,9 +57,27 @@ export const projects: Project[] = [
       "Result reconciliation, activity audit logs, and SQLite database backup/restoration",
     ],
     technologies: ["Python", "Django", "SQLite", "JavaScript", "HTML5", "CSS3"],
+    image: "/images/projects/votedin.png",
   },
   {
     number: "04",
+    slug: "jh-book-vibe",
+    title: "JH Book Vibe — Book Discovery & Reading Tracker",
+    category: "Frontend Web Application",
+    description:
+      "Interactive book exploration web application for browsing curated titles, viewing book details, and organizing reading lists.",
+    keyFeatures: [
+      "Structured book catalog with ratings, page counts, publisher metadata, and tag filtering",
+      "Interactive Read List and Wishlist state management with sorting controls",
+      "Responsive layout and reading analytics chart view across mobile and desktop",
+    ],
+    technologies: ["Next.js", "React.js", "JavaScript", "Tailwind CSS", "Vercel"],
+    image: "/images/projects/book-vibe.png",
+    liveUrl: "https://jh-book-vibe.vercel.app/",
+    githubUrl: "https://github.com/junayedhasan302/book-vibe",
+  },
+  {
+    number: "05",
     slug: "photography-portfolio",
     title: "Personal Photography Portfolio",
     category: "Frontend Web Application",
