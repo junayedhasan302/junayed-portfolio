@@ -3,8 +3,9 @@ import {
   FaLinkedin,
   FaEnvelope,
   FaPhone,
-  FaWhatsapp,
+  FaCamera,
   FaArrowRight,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
@@ -14,32 +15,34 @@ const contactLinks = [
     detail: "junayedhasan302@gmail.com",
     href: "mailto:junayedhasan302@gmail.com",
     icon: FaEnvelope,
+    external: true,
   },
   {
     name: "Phone",
-    detail: "+880 1789-042515",
+    detail: "+8801789-042515",
     href: "tel:+8801789042515",
     icon: FaPhone,
+    external: false,
   },
   {
-    name: "WhatsApp",
-    detail: "+880 1789-042515",
-    href: "https://wa.me/8801789042515",
-    icon: FaWhatsapp,
+    name: "GitHub",
+    detail: "github.com/junayedhasan302",
+    href: "https://github.com/junayedhasan302",
+    icon: FaGithub,
     external: true,
   },
   {
     name: "LinkedIn",
-    detail: "junayed-hasan-jh",
-    href: "https://www.linkedin.com/in/junayed-hasan-jh/",
+    detail: "linkedin.com/in/junayet-hasan-jh",
+    href: "https://www.linkedin.com/in/junayet-hasan-jh/",
     icon: FaLinkedin,
     external: true,
   },
   {
-    name: "GitHub",
-    detail: "junayedhasan302",
-    href: "https://github.com/junayedhasan302",
-    icon: FaGithub,
+    name: "Photography Portfolio",
+    detail: "jhp-sand.vercel.app",
+    href: "https://jhp-sand.vercel.app/",
+    icon: FaCamera,
     external: true,
   },
 ];
@@ -50,7 +53,6 @@ export default function Contact() {
       id="contact"
       className="relative overflow-hidden bg-[var(--background)] px-6 py-16 text-[var(--foreground)] transition-colors duration-300 sm:px-10 md:py-24 lg:px-16"
     >
-      {/* Subtle decorative background ambient glows */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-20 top-20 h-64 w-64 rounded-full bg-[var(--accent)] opacity-[0.04] blur-3xl"
@@ -69,23 +71,23 @@ export default function Contact() {
             </p>
 
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
-              Let&apos;s Work{" "}
-              <span className="text-[var(--accent)]">Together</span>
+              Contact <span className="text-[var(--accent)]">Me</span>
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-              Whether you have an interesting project idea, an internship opportunity,
-              or a question about modern web development, my inbox is always open.
+              Open to junior full-stack developer roles, frontend engineering
+              internships, and collaborative web projects.
             </p>
 
-            {/* Primary contact CTA */}
             <div className="mt-8">
               <a
                 href="mailto:junayedhasan302@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 rounded-xl bg-[var(--accent)] px-8 py-4 text-sm font-semibold !text-white shadow-lg shadow-red-500/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-xl hover:shadow-red-500/25"
               >
                 <FaEnvelope size={16} />
-                <span>Send Me an Email</span>
+                <span>Send an Email</span>
                 <FaArrowRight size={12} />
               </a>
             </div>
@@ -134,12 +136,12 @@ export default function Contact() {
           })}
         </div>
 
-        {/* Closing status pill */}
+        {/* Location footer pill */}
         <ScrollReveal direction="up" delay={200}>
           <div className="mt-14 border-t border-[var(--border)] pt-8 text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Available for collaboration, internships &amp; junior frontend opportunities</span>
+              <FaMapMarkerAlt size={12} className="text-[var(--accent)]" />
+              <span>ECB, Dhaka, Bangladesh</span>
             </div>
           </div>
         </ScrollReveal>

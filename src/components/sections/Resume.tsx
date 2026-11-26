@@ -1,51 +1,24 @@
 import {
-  SiC,
-  SiCplusplus,
-  SiJavascript,
-  SiTypescript,
-  SiHtml5,
-  SiCss,
-  SiTailwindcss,
-  SiReact,
-  SiNextdotjs,
-  SiGit,
-  SiGithub,
-  SiPostman,
-  SiMongodb,
-  SiGnubash,
-} from "react-icons/si";
-import { FaGraduationCap, FaRocket, FaDownload, FaFilePdf } from "react-icons/fa";
+  FaBriefcase,
+  FaChalkboardTeacher,
+  FaCamera,
+  FaFilePdf,
+} from "react-icons/fa";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import ResumeActions from "@/components/resume/ResumeModal";
 
-const skillCategories = [
+const experiences = [
   {
-    category: "Programming Languages",
-    skills: [
-      { name: "C", icon: SiC, color: "#A8B9CC" },
-      { name: "C++", icon: SiCplusplus, color: "#00599C" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-    ],
+    role: "Executive, Business Development",
+    organization: "Betopia Group",
+    period: "15 Nov 2025 – 25 May 2026",
+    icon: FaBriefcase,
   },
   {
-    category: "Frontend Development",
-    skills: [
-      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
-      { name: "CSS3", icon: SiCss, color: "#1572B6" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-      { name: "React.js", icon: SiReact, color: "#61DAFB" },
-      { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
-    ],
-  },
-  {
-    category: "Tools & Backend",
-    skills: [
-      { name: "Git", icon: SiGit, color: "#F05032" },
-      { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
-      { name: "REST APIs", icon: SiPostman, color: "#FF6C37" },
-      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-      { name: "Bash", icon: SiGnubash, color: "#4EAA25" },
-    ],
+    role: "Teacher (ICT & Mathematics)",
+    organization: "Edu Care Coaching Centre",
+    period: "1 Year",
+    icon: FaChalkboardTeacher,
   },
 ];
 
@@ -60,204 +33,104 @@ export default function Resume() {
         <ScrollReveal direction="down">
           <div className="mb-14 text-center">
             <p className="text-xs font-bold tracking-[0.25em] text-[var(--accent)] sm:text-sm">
-              ACADEMIC &amp; TECHNICAL PROFILE
+              EXPERIENCE &amp; CREDENTIALS
             </p>
 
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
-              My <span className="text-[var(--accent)]">Resume</span>
+              Experience &amp; <span className="text-[var(--accent)]">Resume</span>
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-              An overview of my technical capabilities, academic education, and
-              ongoing software development journey.
+              Work experience, co-curricular involvement, and downloadable resume.
             </p>
 
             <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[var(--accent)]" />
           </div>
         </ScrollReveal>
 
-        {/* Technical Skills Section */}
-        <ScrollReveal direction="up" delay={80}>
-          <div className="mb-16">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
-                Technical Skills &amp; Stack
-              </h3>
-              <span className="text-xs font-medium text-[var(--text-tertiary)]">
-                Hover to highlight brand colors
-              </span>
-            </div>
+        {/* Experience & Co-Curricular Snapshot */}
+        <div className="grid gap-6 lg:grid-cols-3">
+          {experiences.map((exp, index) => {
+            const Icon = exp.icon;
 
-            <div className="grid gap-6 md:grid-cols-3">
-              {skillCategories.map((group) => (
-                <div
-                  key={group.category}
-                  className="card-hover-glow rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300"
-                >
-                  <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <h4 className="text-sm font-bold text-[var(--foreground)]">
-                      {group.category}
-                    </h4>
-                    <span className="rounded-full bg-[var(--subtle-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--text-tertiary)]">
-                      {group.skills.length} skills
-                    </span>
+            return (
+              <ScrollReveal key={exp.role} direction="up" delay={index * 80}>
+                <article className="card-hover-glow flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] text-[var(--accent)]">
+                        <Icon size={17} />
+                      </span>
+                      <span className="rounded-md bg-[var(--subtle-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)]">
+                        {exp.period}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 text-lg font-bold text-[var(--foreground)]">
+                      {exp.role}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
+                      {exp.organization}
+                    </p>
                   </div>
+                </article>
+              </ScrollReveal>
+            );
+          })}
 
-                  <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-2">
-                    {group.skills.map((skill) => {
-                      const Icon = skill.icon;
-
-                      return (
-                        <div
-                          key={skill.name}
-                          className="group/skill flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)]"
-                          style={
-                            {
-                              "--brand-color": skill.color,
-                            } as React.CSSProperties
-                          }
-                        >
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface)] border border-[var(--border)] transition-all duration-300 group-hover/skill:scale-110 group-hover/skill:border-[var(--brand-color)]">
-                            <Icon
-                              size={18}
-                              className="text-[var(--text-soft)] transition-colors duration-300 group-hover/skill:text-[var(--brand-color)]"
-                            />
-                          </div>
-
-                          <span className="truncate text-xs font-semibold text-[var(--text-soft)] transition-colors group-hover/skill:text-[var(--foreground)]">
-                            {skill.name}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
-
-        {/* Education & Journey Grid */}
-        <div className="grid gap-8 md:grid-cols-2">
-          {/* Education */}
-          <ScrollReveal direction="left" delay={120}>
-            <article className="card-hover-glow flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all duration-300 sm:p-8">
+          {/* Co-Curricular & Photography */}
+          <ScrollReveal direction="up" delay={160}>
+            <article className="card-hover-glow flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300">
               <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--subtle-bg)] text-[var(--accent)] border border-[var(--border)]">
-                    <FaGraduationCap size={22} />
-                  </div>
-
-                  <span className="rounded-full bg-red-500/10 px-3 py-1 text-xs font-bold text-[var(--accent)] border border-red-500/20">
-                    Currently Studying
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--subtle-bg)] text-[var(--accent)]">
+                    <FaCamera size={16} />
+                  </span>
+                  <span className="rounded-md bg-[var(--subtle-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--text-soft)]">
+                    Co-Curricular
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-xl font-bold tracking-tight sm:text-2xl">
-                  B.Sc. in Computer Science &amp; Engineering
+                <h3 className="mt-5 text-lg font-bold text-[var(--foreground)]">
+                  Clubs &amp; Photography Exhibitions
                 </h3>
-
-                <p className="mt-2 text-sm font-semibold text-[var(--text-soft)]">
-                  Bangladesh University of Business &amp; Technology (BUBT)
-                </p>
-
-                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Pursuing foundational and advanced concepts in computer
-                  science, data structures, algorithms, object-oriented
-                  programming, database systems, and modern web software
-                  engineering.
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-[var(--border)] pt-4 flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-tertiary)]">
-                  Status: Undergraduate Student
-                </span>
-                <span className="text-xs font-semibold text-[var(--accent)]">
-                  Dhaka, Bangladesh
-                </span>
-              </div>
-            </article>
-          </ScrollReveal>
-
-          {/* Development Journey */}
-          <ScrollReveal direction="right" delay={140}>
-            <article className="card-hover-glow flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all duration-300 sm:p-8">
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--subtle-bg)] text-[var(--accent)] border border-[var(--border)]">
-                    <FaRocket size={20} />
-                  </div>
-
-                  <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-500 border border-emerald-500/20">
-                    Active Growth
-                  </span>
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold tracking-tight sm:text-2xl">
-                  Web Development Journey
-                </h3>
-
-                <p className="mt-2 text-sm font-semibold text-[var(--text-soft)]">
-                  Independent Projects &amp; Continuous Learning
-                </p>
-
-                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Deepening core expertise across modern web stacks, including
-                  TypeScript, React 19, Next.js App Router, Tailwind CSS, and
-                  backend integrations. Building real-world web projects with a
-                  focus on performance, responsive design, and clean code
-                  architecture.
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-[var(--border)] pt-4 flex items-center justify-between">
-                <span className="text-xs font-medium text-[var(--text-tertiary)]">
-                  Focus: Modern Full-Stack Development
-                </span>
-                <span className="text-xs font-semibold text-emerald-500">
-                  Continuous Learner
-                </span>
+                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <li>
+                    General Member at BUBT Photography Club &amp; BUBT IT Club
+                  </li>
+                  <li>
+                    Selected Photographer at National Photography Exhibitions:{" "}
+                    <em>Catch the Light: Season 3</em> (CUET) &amp;{" "}
+                    <em>Bangla Darpan: Season 5</em> (NSTU)
+                  </li>
+                </ul>
               </div>
             </article>
           </ScrollReveal>
         </div>
 
-        {/* Resume Download CTA */}
+        {/* Resume Download & Interactive Preview CTA */}
         <ScrollReveal direction="zoom" delay={160}>
-          <div className="card-hover-glow mt-14 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center sm:p-10 relative overflow-hidden">
+          <div className="card-hover-glow relative mt-14 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center sm:p-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-[var(--accent)] opacity-[0.06] blur-2xl"
+              className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[var(--accent)] opacity-[0.06] blur-2xl"
             />
 
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-[var(--accent)] mb-4">
+            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-[var(--accent)]">
               <FaFilePdf size={22} />
             </div>
 
             <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
-              Interested in my complete credentials?
+              Md. Junayed Hasan — Resume
             </h3>
 
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              Download my resume to see detailed information regarding my academic
-              record, technical skills, coursework, and projects.
+              Preview my resume directly in the browser or download the PDF copy
+              covering my technical skills, projects, and education.
             </p>
 
-            <div className="mt-6">
-              <a
-                href="/resume.pdf"
-                download="Junayed_Hasan_Resume.pdf"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[var(--accent)] px-8 py-3.5 text-sm font-semibold !text-white shadow-lg shadow-red-500/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-xl hover:shadow-red-500/25"
-              >
-                <FaDownload size={14} />
-                <span>Download Resume</span>
-              </a>
-            </div>
-
-            <p className="mt-3 text-xs text-[var(--text-tertiary)]">
-              PDF Format • Accessible upon placing resume.pdf in public folder
-            </p>
+            <ResumeActions />
           </div>
         </ScrollReveal>
       </div>

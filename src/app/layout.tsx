@@ -1,26 +1,28 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Junayed Hasan | Developer Portfolio",
+  title: "Md. Junayed Hasan | Junior Full-Stack Web Developer",
   description:
-    "Explore the portfolio, projects, skills, and development journey of Junayed Hasan, a CSE student at BUBT and web developer.",
+    "Portfolio of Md. Junayed Hasan, Junior Full-Stack Web Developer and CSE undergraduate at BUBT, building responsive web applications with TypeScript, React.js, Next.js, Node.js, and MongoDB.",
   keywords: [
+    "Md. Junayed Hasan",
     "Junayed Hasan",
-    "Web Developer",
-    "Frontend Developer",
-    "Next.js Portfolio",
-    "React Developer",
+    "Junior Full-Stack Web Developer",
+    "Full-Stack Developer",
+    "Next.js",
+    "React.js",
+    "TypeScript",
+    "MongoDB",
     "BUBT",
   ],
-  authors: [{ name: "Junayed Hasan" }],
+  authors: [{ name: "Md. Junayed Hasan" }],
   openGraph: {
-    title: "Junayed Hasan | Developer Portfolio",
+    title: "Md. Junayed Hasan | Junior Full-Stack Web Developer",
     description:
-      "Explore the portfolio, projects, skills, and development journey of Junayed Hasan, a CSE student and web developer.",
+      "Portfolio of Md. Junayed Hasan, Junior Full-Stack Web Developer and CSE undergraduate at BUBT, building responsive web applications with TypeScript, React.js, Next.js, Node.js, and MongoDB.",
     type: "website",
     locale: "en_US",
   },

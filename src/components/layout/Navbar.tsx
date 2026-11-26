@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useEffect, useSyncExternalStore } from "react";
-import { FaMoon, FaSun, FaBars, FaTimes } from "react-icons/fa";
+import { FaMoon, FaSun, FaBars, FaTimes, FaFileDownload } from "react-icons/fa";
 import { useTheme } from "@/components/layout/ThemeProvider";
 
 const navLinks = [
   { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
-  { id: "services", label: "Services", href: "#services" },
+  { id: "skills", label: "Skills", href: "#skills" },
   { id: "projects", label: "Projects", href: "#projects" },
-  { id: "resume", label: "Resume", href: "#resume" },
+  { id: "resume", label: "Experience", href: "#resume" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
@@ -26,14 +26,13 @@ export default function Navbar() {
 
   // Active section tracking (scrollspy)
   useEffect(() => {
-    const sectionIds = ["home", "about", "services", "projects", "resume", "contact"];
+    const sectionIds = ["home", "about", "skills", "projects", "resume", "contact"];
 
     function handleScroll() {
       const scrollPosition = window.scrollY + 180;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
 
-      // Bottom of page: activate contact section
       if (window.scrollY + windowHeight >= documentHeight - 60) {
         setActiveSection("contact");
         return;
@@ -60,7 +59,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Close mobile menu on Escape key press
   useEffect(() => {
     if (!menuOpen) return;
     function handleKeyDown(e: KeyboardEvent) {
@@ -82,7 +80,7 @@ export default function Navbar() {
           href="#home"
           onClick={() => setActiveSection("home")}
           className="group flex items-center gap-1 text-xl font-bold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-90"
-          aria-label="Junayed Hasan - Homepage"
+          aria-label="Md. Junayed Hasan - Homepage"
         >
           <span>Junayed</span>
           <span className="text-[var(--accent)] transition-transform duration-300 group-hover:scale-125">
@@ -90,7 +88,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        {/* Desktop navigation with bottom active highlight */}
+        {/* Desktop navigation */}
         <div className="hidden items-center gap-1.5 lg:flex">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
@@ -108,7 +106,6 @@ export default function Navbar() {
               >
                 <span>{link.label}</span>
 
-                {/* Bottom highlight bar */}
                 <span
                   className={`absolute -bottom-1 left-2.5 right-2.5 h-[2.5px] rounded-full bg-[var(--accent)] transition-all duration-300 ${
                     isActive
@@ -122,8 +119,18 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Action buttons (Theme toggle & Mobile menu button) */}
+        {/* Action buttons */}
         <div className="flex items-center gap-2.5">
+          <a
+            href="/Md_Junayed_Hasan_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--foreground)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:inline-flex"
+          >
+            <FaFileDownload size={13} className="text-[var(--accent)]" />
+            <span>Resume</span>
+          </a>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -180,6 +187,16 @@ export default function Navbar() {
                 </a>
               );
             })}
+
+            <a
+              href="/Md_Junayed_Hasan_Resume.pdf"
+              download="Md_Junayed_Hasan_Resume.pdf"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold !text-white"
+            >
+              <FaFileDownload size={14} />
+              <span>Download Resume</span>
+            </a>
           </div>
         </div>
       )}
