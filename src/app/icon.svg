@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0b0b0f" />
+  <rect
+    x="1.5"
+    y="1.5"
+    width="61"
+    height="61"
+    rx="12.5"
+    fill="none"
+    stroke="#27272a"
+    stroke-width="2"
+  />
+  <!-- Left code bracket -->
+  <path
+    d="M18 21 L9 32 L18 43"
+    fill="none"
+    stroke="#ef4444"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- J monogram -->
+  <path
+    d="M28 21 V37 C28 41 25 43 22 42"
+    fill="none"
+    stroke="#f5f5f5"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- H monogram -->
+  <path
+    d="M34 21 V43 M42 21 V43 M34 32 H42"
+    fill="none"
+    stroke="#f5f5f5"
+    stroke-width="4.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Right code bracket -->
+  <path
+    d="M46 21 L55 32 L46 43"
+    fill="none"
+    stroke="#ef4444"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
