@@ -96,12 +96,13 @@ export default function Resume() {
                 </h3>
                 <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   <li>
-                    General Member at BUBT Photography Club &amp; BUBT IT Club
+                    Social Welfare Secretary at BUBT Photography Club &amp; General Member at BUBT IT Club
                   </li>
                   <li>
                     Selected Photographer at National Photography Exhibitions:{" "}
-                    <em>Catch the Light: Season 3</em> (CUET) &amp;{" "}
-                    <em>Bangla Darpan: Season 5</em> (NSTU)
+                    <em>Catch the Light: Season 3</em> (CUET),{" "}
+                    <em>Bangla Darpan: Season 5</em> (NSTU), &amp;{" "}
+                    <em>Art In Your Heart: Season 2</em> (PSTU)
                   </li>
                 </ul>
               </div>
